@@ -604,7 +604,6 @@ supported, and environment-specific access controls.
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
 **FinSight --- Turning governed data into trusted insights.**
 
 *Build reliably. Govern responsibly. Deliver insight.*
