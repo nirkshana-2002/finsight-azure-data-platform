@@ -10,8 +10,7 @@
 Engineering](https://img.shields.io/badge/Discipline-Data%20Engineering-2563EB)
 ![Architecture](https://img.shields.io/badge/Architecture-Medallion-7C3AED)
 ![Processing](https://img.shields.io/badge/Processing-Batch%20%26%20Streaming-0F766E)
-![Status](https://img.shields.io/badge/Status-Project%20Blueprint-orange)
-:::
+
 
 ------------------------------------------------------------------------
 
@@ -468,10 +467,10 @@ FinSight/
 │
 ├── README.md
 ├── docs/
-│   ├── architecture/
-│   ├── data-dictionary/
-│   ├── runbooks/
-│   └── decisions/
+│   ├── 01-requirements/
+│   ├── 02-architecture/
+│   ├── 03-naming-conventions/
+│
 │
 ├── adf/
 │   ├── pipeline/
@@ -577,30 +576,6 @@ The following items need confirmation during detailed design:
 -   Approved AI assistant use cases, MCP servers, tool permissions, and
     human approval requirements.
 
-## 🔐 Security reminder
-
-Never commit credentials, access keys, connection strings, tokens,
-certificates, customer PII, or PCI data to GitHub. Use Key Vault or an
-approved secret-management mechanism, managed identities where
-supported, and environment-specific access controls.
-
-## 📚 Documentation
-
--   [Azure Data Factory
-    documentation](https://learn.microsoft.com/azure/data-factory/)
--   [Azure Data Lake Storage Gen2
-    documentation](https://learn.microsoft.com/azure/storage/blobs/data-lake-storage-introduction)
--   [Azure Databricks
-    documentation](https://learn.microsoft.com/azure/databricks/)
--   [Delta Lake documentation](https://docs.delta.io/)
--   [Unity Catalog
-    documentation](https://learn.microsoft.com/azure/databricks/data-governance/unity-catalog/)
--   [Azure Event Hubs
-    documentation](https://learn.microsoft.com/azure/event-hubs/)
--   [Azure Monitor
-    documentation](https://learn.microsoft.com/azure/azure-monitor/)
--   [Microsoft Model Context Protocol
-    overview](https://modelcontextprotocol.io/introduction)
 
 ------------------------------------------------------------------------
 

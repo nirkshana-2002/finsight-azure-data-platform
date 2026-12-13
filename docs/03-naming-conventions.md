@@ -703,6 +703,7 @@ pl_<action>_<source>_<dataset>_<load-type>
 Examples:
 
 ```text
+pl_seed_source_tables
 pl_ingest_sql_branches_full
 pl_ingest_sql_customers_incremental
 pl_ingest_sql_accounts_incremental
@@ -727,11 +728,8 @@ pl_master_silver_to_gold
 Examples:
 
 ```text
-ls_azuresql_source
-ls_adls_landing
-ls_adls_bronze
-ls_adls_silver
-ls_adls_gold
+ls_azuresql
+ls_adls
 ls_frankfurter_api
 ls_azure_keyvault
 ls_databricks
@@ -809,6 +807,8 @@ Use the activity purpose as the name.
 Examples:
 
 ```text
+ForEach_table
+Copy_csv_to_sql
 Lookup_Metadata
 Lookup_Watermark
 Copy_Customers
