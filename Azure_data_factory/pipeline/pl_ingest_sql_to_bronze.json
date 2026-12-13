@@ -538,6 +538,132 @@
 								},
 								"errorCode": "INGEST_001"
 							}
+						},
+						{
+							"name": "sp_log_error_vm",
+							"type": "SqlServerStoredProcedure",
+							"dependsOn": [
+								{
+									"activity": "lkp_new_watermark",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"storedProcedureName": "[audit].[usp_log_error]",
+								"storedProcedureParameters": {
+									"activity_name": {
+										"value": "lkp_new_watermark",
+										"type": "String"
+									},
+									"error_code": {
+										"value": "@activity('lkp_new_watermark').error.errorCode",
+										"type": "String"
+									},
+									"error_message": {
+										"value": "@activity('lkp_new_watermark').error.message",
+										"type": "String"
+									},
+									"pipeline_run_id": {
+										"value": {
+											"value": "@pipeline().RunId",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"source_object_id": {
+										"value": {
+											"value": "@item().source_object_id",
+											"type": "Expression"
+										},
+										"type": "Int32"
+									}
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "ls_azuresql",
+								"type": "LinkedServiceReference"
+							}
+						},
+						{
+							"name": "sp_complete_activity_failed_vm",
+							"type": "SqlServerStoredProcedure",
+							"dependsOn": [
+								{
+									"activity": "sp_log_error_vm",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"storedProcedureName": "[audit].[usp_complete_audit]",
+								"storedProcedureParameters": {
+									"error_message": {
+										"value": "@activity('lkp_new_watermark').error.message",
+										"type": "String"
+									},
+									"pipeline_run_id": {
+										"value": {
+											"value": "@pipeline().RunId",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"source_object_id": {
+										"value": {
+											"value": "@item().source_object_id",
+											"type": "Expression"
+										},
+										"type": "Int32"
+									},
+									"status": {
+										"value": "failed",
+										"type": "String"
+									}
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "ls_azuresql",
+								"type": "LinkedServiceReference"
+							}
+						},
+						{
+							"name": "fail_table_load_copy_vm",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "sp_complete_activity_failed_vm",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": {
+									"value": "@concat('Load failed for ', item().object_name)",
+									"type": "Expression"
+								},
+								"errorCode": "@activity('lkp_new_watermark').error.errorCode"
+							}
 						}
 					]
 				}
