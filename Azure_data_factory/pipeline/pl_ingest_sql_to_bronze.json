@@ -409,7 +409,7 @@
 							"type": "SqlServerStoredProcedure",
 							"dependsOn": [
 								{
-									"activity": "sp_complete_activity_ok",
+									"activity": "copy_to_bronze",
 									"dependencyConditions": [
 										"Failed"
 									]
