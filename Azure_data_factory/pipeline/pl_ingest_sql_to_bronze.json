@@ -189,7 +189,7 @@
 									"referenceName": "ds_azuresql_generic",
 									"type": "DatasetReference"
 								},
-								"firstRowOnly": false
+								"firstRowOnly": true
 							}
 						},
 						{
