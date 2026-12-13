@@ -643,7 +643,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"message": "Pipeline failed, see audit.error_log",
-					"errorCode": "TEST001"
+					"errorCode": {
+						"value": "@activity('copy_to_bronze').error.errorCode",
+						"type": "Expression"
+					}
 				}
 			}
 		],
