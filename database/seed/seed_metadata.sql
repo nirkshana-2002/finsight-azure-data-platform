@@ -25,8 +25,8 @@ BEGIN
 
     INSERT INTO meta.ingestion_config (source_object_id, load_type, watermark_column, target_folder, load_order, scd_type)
     SELECT o.source_object_id, v.load_type, v.wm, v.folder, v.ord, v.scd
-    FROM (VALUES
-        ('branches',     'full',        NULL,           'sql/branches',     10, 1),
+    FROM (VALUES 
+        ('branches',     'incremental', 'last_updated', 'sql/branches',     10, 1),
         ('customers',    'incremental', 'last_updated', 'sql/customers',    20, 2),
         ('accounts',     'incremental', 'last_updated', 'sql/accounts',     30, 2),
         ('cards',        'incremental', 'last_updated', 'sql/cards',        40, 1),
