@@ -387,7 +387,10 @@
 										"type": "Int32"
 									},
 									"status": {
-										"value": "Succeeded",
+										"value": {
+											"value": "@if(equals(activity('copy_to_bronze').output.rowsCopied,0),'NoNewData','Succeeded')",
+											"type": "Expression"
+										},
 										"type": "String"
 									},
 									"watermark_to": {
@@ -566,11 +569,17 @@
 										"type": "String"
 									},
 									"error_code": {
-										"value": "@activity('lkp_new_watermark').error.errorCode",
+										"value": {
+											"value": "@activity('lkp_new_watermark').error.errorCode",
+											"type": "Expression"
+										},
 										"type": "String"
 									},
 									"error_message": {
-										"value": "@activity('lkp_new_watermark').error.message",
+										"value": {
+											"value": "@activity('lkp_new_watermark').error.message",
+											"type": "Expression"
+										},
 										"type": "String"
 									},
 									"pipeline_run_id": {
@@ -617,7 +626,10 @@
 								"storedProcedureName": "[audit].[usp_complete_audit]",
 								"storedProcedureParameters": {
 									"error_message": {
-										"value": "@activity('lkp_new_watermark').error.message",
+										"value": {
+											"value": "@activity('lkp_new_watermark').error.message",
+											"type": "Expression"
+										},
 										"type": "String"
 									},
 									"pipeline_run_id": {
@@ -662,7 +674,10 @@
 									"value": "@concat('Load failed for ', item().object_name)",
 									"type": "Expression"
 								},
-								"errorCode": "@activity('lkp_new_watermark').error.errorCode"
+								"errorCode": {
+									"value": "@activity('lkp_new_watermark').error.errorCode",
+									"type": "Expression"
+								}
 							}
 						}
 					]
