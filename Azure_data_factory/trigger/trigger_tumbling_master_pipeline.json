@@ -7,6 +7,9 @@
 			"pipelineReference": {
 				"referenceName": "pl_master_daily",
 				"type": "PipelineReference"
+			},
+			"parameters": {
+				"include_streaming": true
 			}
 		},
 		"type": "TumblingWindowTrigger",
