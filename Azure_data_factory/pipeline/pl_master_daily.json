@@ -68,12 +68,11 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"waitOnCompletion": true,
-					"parameters": {
-						"base": "INR",
-						"symbols": "USD,EUR,GBP,JPY,SGD",
-						"start_date": "@pipeline().parameters.fx_start_date"
-					}
+					"pipeline": {
+						"referenceName": "pl_ingest_api_to_bronze",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
 				}
 			},
 			{
@@ -92,6 +91,10 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_ingest_sql_to_bronze",
+						"type": "PipelineReference"
+					},
 					"waitOnCompletion": true
 				}
 			},
@@ -172,7 +175,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "nb_silver_all",
+						"activity": "if_include_streaming",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -344,11 +347,52 @@
 					"message": "Master pipeline failed",
 					"errorCode": "ORCH_001"
 				}
+			},
+			{
+				"name": "if_include_streaming",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "nb_silver_all",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@pipeline().parameters.include_streaming",
+						"type": "Expression"
+					},
+					"ifTrueActivities": [
+						{
+							"name": "exec_streaming",
+							"type": "ExecutePipeline",
+							"dependsOn": [],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "pl_streaming_microbatch",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true
+							}
+						}
+					]
+				}
 			}
 		],
 		"parameters": {
 			"fx_start_date": {
 				"type": "string"
+			},
+			"include_streaming": {
+				"type": "bool",
+				"defaultValue": true
 			}
 		},
 		"annotations": []
