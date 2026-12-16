@@ -392,7 +392,7 @@
 			},
 			"include_streaming": {
 				"type": "bool",
-				"defaultValue": true
+				"defaultValue": false
 			}
 		},
 		"annotations": []
